@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{18852DF6-5AE1-4477-9232-31A4C20EC750}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>MedDeskPRO.UI</RootNamespace>
+    <AssemblyName>MedDeskPRO.UI</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>MedDeskPRO.UI.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net-Next, Version=4.0.3.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\BCrypt.Net-Next.4.0.3\lib\net48\BCrypt.Net-Next.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentValidation, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\FluentValidation.11.11.0\lib\netstandard2.0\FluentValidation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Bcl.AsyncInterfaces.6.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration, Version=6.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.Configuration.6.0.1\lib\net461\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.Configuration.Abstractions.6.0.0\lib\net461\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.FileExtensions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.Configuration.FileExtensions.6.0.0\lib\net461\Microsoft.Extensions.Configuration.FileExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.Configuration.Json.6.0.0\lib\net461\Microsoft.Extensions.Configuration.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=6.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.DependencyInjection.6.0.1\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.DependencyInjection.Abstractions.6.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.FileProviders.Abstractions.6.0.0\lib\net461\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Physical, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.FileProviders.Physical.6.0.0\lib\net461\Microsoft.Extensions.FileProviders.Physical.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileSystemGlobbing, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.FileSystemGlobbing.6.0.0\lib\net461\Microsoft.Extensions.FileSystemGlobbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=6.0.0.4, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.Logging.Abstractions.6.0.4\lib\net461\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Microsoft.Extensions.Primitives.6.0.0\lib\net461\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql, Version=6.0.11.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\Npgsql.6.0.11\lib\netstandard2.0\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="NXRUI, Version=4.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\NXRUI.4.2.0\lib\net48\NXRUI.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Collections.Immutable.6.0.0\lib\net461\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Diagnostics.DiagnosticSource.6.0.0\lib\net461\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Runtime.4.3.0\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Security.Cryptography.Algorithms.4.3.1\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Text.Encodings.Web.6.0.1\lib\net461\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=6.0.0.11, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Text.Json.6.0.11\lib\net461\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Threading.Channels.6.0.0\lib\net461\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\MedDeskPRO.Domain\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActeFactureEditForm.cs" />
+    <Compile Include="ActeFactureEditForm.Designer.cs">
+      <DependentUpon>ActeFactureEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ActeFactureListForm.cs" />
+    <Compile Include="ActeFactureListForm.Designer.cs">
+      <DependentUpon>ActeFactureListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ActesPaiementPatientHistoryForm.cs" />
+    <Compile Include="ActesPaiementPatientHistoryForm.Designer.cs">
+      <DependentUpon>ActesPaiementPatientHistoryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BufferedForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConsommationListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConsommationListForm.Designer.cs">
+      <DependentUpon>ConsommationListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FactureGlobaleManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FactureGlobaleManagementForm.Designer.cs">
+      <DependentUpon>FactureGlobaleManagementForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FactureGlobalePrintRenderer.cs" />
+    <Compile Include="FormFactory.cs" />
+    <Compile Include="IFormFactory.cs" />
+    <Compile Include="IOrdonnancePrintService.cs" />
+    <Compile Include="IOrdonnancePrintWorkflow.cs" />
+    <Compile Include="LoginForm.cs" />
+    <Compile Include="LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LogsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LogsForm.Designer.cs">
+      <DependentUpon>LogsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainForm.cs" />
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModeleOrdonnanceEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModeleOrdonnanceEditForm.Designer.cs">
+      <DependentUpon>ModeleOrdonnanceEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModeleOrdonnanceListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModeleOrdonnanceListForm.Designer.cs">
+      <DependentUpon>ModeleOrdonnanceListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModeleOrdonnancePickerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModeleOrdonnancePickerForm.Designer.cs">
+      <DependentUpon>ModeleOrdonnancePickerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Native\DwmTheme.cs" />
+    <Compile Include="Native\NativeThemeHelper.cs" />
+    <Compile Include="Native\WindowsVersionHelper.cs" />
+    <Compile Include="OrdonnanceEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OrdonnanceEditForm.Designer.cs">
+      <DependentUpon>OrdonnanceEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OrdonnanceListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OrdonnanceListForm.Designer.cs">
+      <DependentUpon>OrdonnanceListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OrdonnancePrintService.cs" />
+    <Compile Include="OrdonnancePrintWorkflow.cs" />
+    <Compile Include="OrdonnancePrintWorkflowWinForms.cs" />
+    <Compile Include="PaiementEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaiementEditForm.Designer.cs">
+      <DependentUpon>PaiementEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaiementHistoryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaiementHistoryForm.Designer.cs">
+      <DependentUpon>PaiementHistoryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaiementListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaiementListForm.Designer.cs">
+      <DependentUpon>PaiementListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PatientEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PatientEditForm.Designer.cs">
+      <DependentUpon>PatientEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PatientListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PatientListForm.Designer.cs">
+      <DependentUpon>PatientListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PatientPickerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PatientPickerForm.Designer.cs">
+      <DependentUpon>PatientPickerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RendezVousEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RendezVousEditForm.Designer.cs">
+      <DependentUpon>RendezVousEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RendezVousListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RendezVousListForm.Designer.cs">
+      <DependentUpon>RendezVousListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ResponsiveFormScaler.cs" />
+    <Compile Include="ResponsiveFormScalingExtensions.cs" />
+    <Compile Include="StockConsumptionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StockConsumptionForm.Designer.cs">
+      <DependentUpon>StockConsumptionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StockEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StockEditForm.Designer.cs">
+      <DependentUpon>StockEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StockListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StockListForm.Designer.cs">
+      <DependentUpon>StockListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StockPickerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StockPickerForm.Designer.cs">
+      <DependentUpon>StockPickerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Theming\NavigationThemeManager.cs" />
+    <Compile Include="Theming\NxRuiThemeAdapter.cs" />
+    <Compile Include="Theming\NxRuiVisuals.cs" />
+    <Compile Include="Theming\ThemedForm.cs" />
+    <Compile Include="Theming\ThemeManager.cs" />
+    <Compile Include="Theming\UiButtonStyles.cs" />
+    <Compile Include="Theming\UiColorMath.cs" />
+    <Compile Include="Theming\UiContrast.cs" />
+    <Compile Include="Theming\UiDpi.cs" />
+    <Compile Include="Theming\UiFonts.cs" />
+    <Compile Include="Theming\UiGridHover.cs" />
+    <Compile Include="Theming\UiListFormLayout.cs" />
+    <Compile Include="Theming\UiMetrics.cs" />
+    <Compile Include="Theming\UiRoundedCorners.cs" />
+    <Compile Include="Theming\UiScreenColors.cs" />
+    <Compile Include="Theming\UiScreenKind.cs" />
+    <Compile Include="Theming\UiStatCardBuilder.cs" />
+    <Compile Include="Theming\UiSurfaceStyles.cs" />
+    <Compile Include="Theming\UiThemeColors.cs" />
+    <Compile Include="Theming\UiThemeDiagnostics.cs" />
+    <Compile Include="Theming\UiThemeOptOut.cs" />
+    <Compile Include="Theming\UiThemePalette.cs" />
+    <Compile Include="Theming\UiThemeRemap.cs" />
+    <Compile Include="Theming\UiToolStripTheme.cs" />
+    <Compile Include="UtilisateurEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UtilisateurEditForm.Designer.cs">
+      <DependentUpon>UtilisateurEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UtilisateurListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UtilisateurListForm.Designer.cs">
+      <DependentUpon>UtilisateurListForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ActeFactureEditForm.resx">
+      <DependentUpon>ActeFactureEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ActeFactureListForm.resx">
+      <DependentUpon>ActeFactureListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ActesPaiementPatientHistoryForm.resx">
+      <DependentUpon>ActesPaiementPatientHistoryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ConsommationListForm.resx">
+      <DependentUpon>ConsommationListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FactureGlobaleManagementForm.resx">
+      <DependentUpon>FactureGlobaleManagementForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LogsForm.resx">
+      <DependentUpon>LogsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModeleOrdonnanceEditForm.resx">
+      <DependentUpon>ModeleOrdonnanceEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModeleOrdonnanceListForm.resx">
+      <DependentUpon>ModeleOrdonnanceListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OrdonnanceEditForm.resx">
+      <DependentUpon>OrdonnanceEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OrdonnanceListForm.resx">
+      <DependentUpon>OrdonnanceListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaiementListForm.resx">
+      <DependentUpon>PaiementListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PatientEditForm.resx">
+      <DependentUpon>PatientEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PatientListForm.resx">
+      <DependentUpon>PatientListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="RendezVousListForm.resx">
+      <DependentUpon>RendezVousListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StockListForm.resx">
+      <DependentUpon>StockListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UtilisateurEditForm.resx">
+      <DependentUpon>UtilisateurEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UtilisateurListForm.resx">
+      <DependentUpon>UtilisateurListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MedDeskPRO.Domain\MedDeskPRO.Domain.csproj">
+      <Project>{b5f9ddd4-303d-4c1e-8173-79bdc6d08cf1}</Project>
+      <Name>MedDeskPRO.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MedDeskPRO.Infrastructure\MedDeskPRO.Infrastructure.csproj">
+      <Project>{14a824f2-62ac-42b8-872b-61fcb337b917}</Project>
+      <Name>MedDeskPRO.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MedDeskPRO.Models\MedDeskPRO.Models.csproj">
+      <Project>{1fce8904-469e-409a-bf03-b977df6f6b87}</Project>
+      <Name>MedDeskPRO.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MedDeskPRO.Services\MedDeskPRO.Services.csproj">
+      <Project>{a02cb50c-e175-4e7e-b640-db5809f9f1ef}</Project>
+      <Name>MedDeskPRO.Services</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Ce projet fait référence à des packages NuGet qui sont manquants sur cet ordinateur. Utilisez l'option de restauration des packages NuGet pour les télécharger. Pour plus d'informations, consultez http://go.microsoft.com/fwlink/?LinkID=322105. Le fichier manquant est : {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\MedDeskPRO.Domain\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+</Project>
